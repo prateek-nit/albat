@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albatross Academy | Shaping Futures Through Knowledge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .course-card:hover .teacher-overlay {
+            opacity: 1;
+        }
+
+        .active-link {
+            color: #2563eb !important;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-600 p-2 rounded-lg">
+                        <i class="fas fa-dove text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-blue-900 tracking-tight">ALBATROSS ACADEMY</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <button onclick="navigateTo('home')" class="nav-btn transition-colors hover:text-blue-600" id="btn-home">Home</button>
+                    <button onclick="navigateTo('courses')" class="nav-btn transition-colors hover:text-blue-600" id="btn-courses">Courses</button>
+                    <button onclick="navigateTo('books')" class="nav-btn transition-colors hover:text-blue-600" id="btn-books">Books</button>
+                    <button onclick="navigateTo('notes')" class="nav-btn transition-colors hover:text-blue-600" id="btn-notes">Notes</button>
+                    <button onclick="navigateTo('guidance')" class="nav-btn transition-colors hover:text-blue-600" id="btn-guidance">Guidance</button>
+                    <button onclick="navigateTo('alumni')" class="nav-btn transition-colors hover:text-blue-600" id="btn-alumni">Alumni</button>
+                    <button onclick="navigateTo('results')" class="nav-btn transition-colors hover:text-blue-600" id="btn-results">Results</button>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-slate-600 p-2">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 p-4 space-y-4 shadow-xl">
+            <button onclick="navigateTo('home')" class="block w-full text-left py-2 font-medium">Home</button>
+            <button onclick="navigateTo('courses')" class="block w-full text-left py-2 font-medium">Courses</button>
+            <button onclick="navigateTo('books')" class="block w-full text-left py-2 font-medium">Books</button>
+            <button onclick="navigateTo('notes')" class="block w-full text-left py-2 font-medium">Notes</button>
+            <button onclick="navigateTo('guidance')" class="block w-full text-left py-2 font-medium">Guidance</button>
+            <button onclick="navigateTo('alumni')" class="block w-full text-left py-2 font-medium">Alumni</button>
+            <button onclick="navigateTo('results')" class="block w-full text-left py-2 font-medium">Results</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="mt-16 min-h-screen">
+        <!-- Default Content (Home) will be loaded here via JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <i class="fas fa-dove text-blue-400 text-2xl"></i>
+                    <span class="text-xl font-bold text-white uppercase tracking-wider">Albatross Academy</span>
+                </div>
+                <p class="text-sm leading-relaxed mb-6">Empowering students through comprehensive education, mentorship, and a community of excellence.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-6">Quick Links</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><button onclick="navigateTo('courses')" class="hover:text-white transition">Explore Courses</button></li>
+                    <li><button onclick="navigateTo('books')" class="hover:text-white transition">Buy Books</button></li>
+                    <li><button onclick="navigateTo('notes')" class="hover:text-white transition">Free Study Material</button></li>
+                    <li><button onclick="navigateTo('guidance')" class="hover:text-white transition">Career Guidance</button></li>
+                </ul>
+            </div>
+            <!-- <div>
+                <h4 class="text-white font-semibold mb-6">Support</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                  
+                </ul>
+            </div> -->
+            <div>
+                <h4 class="text-white font-semibold mb-6">Contact Us</h4>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex gap-3">
+                        <i class="fas fa-envelope text-blue-400"></i>
+                        <span>work.prateek85@gmail.com</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <i class="fas fa-phone text-blue-400"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <i class="fas fa-location-dot text-blue-400"></i>
+                        <span>Sirsaganj, Firozabad , UttarPradesh</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 border-t border-slate-800 mt-12 pt-8 text-center text-xs">
+            <p>&copy; 2026 Albatross Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Templates (Hidden in UI, handled by JS) -->
+    <div id="templates" class="hidden">
+        
+        <!-- Home Page Template -->
+        <section id="template-home">
+            <!-- Hero -->
+            <div class="relative bg-blue-900 overflow-hidden">
+                <div class="absolute inset-0 opacity-20">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover" alt="Students studying">
+                </div>
+                <div class="max-w-7xl mx-auto px-4 py-24 relative z-20 md:py-32">
+                    <div class="max-w-2xl text-white fade-in">
+                        <span class="inline-block px-4 py-1 bg-blue-600 rounded-full text-xs font-bold uppercase tracking-widest mb-6">Excellence in Education</span>
+                        <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">Shaping Futures Through Knowledge</h1>
+                        <p class="text-lg text-blue-100 mb-10 leading-relaxed">Albatross Academy provides world-class education, premium study materials, and expert guidance to help you soar high in your academic journey.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="navigateTo('courses')" class="bg-white text-blue-900 px-8 py-3 rounded-full font-bold hover:bg-blue-50 transition shadow-xl">Explore Courses</button>
+                            <button onclick="navigateTo('books')" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition shadow-xl">Buy Books</button>
+                            <button onclick="navigateTo('guidance')" class="border border-white/30 bg-white/10 backdrop-blur-sm text-white px-8 py-3 rounded-full font-bold hover:bg-white/20 transition">Ask a Question</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <!-- Features -->
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">Why Albatross Academy?</h2>
+                        <div class="h-1 w-20 bg-blue-600 mx-auto"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-8 border border-slate-100 rounded-2xl bg-slate-50 hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6 text-2xl">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Premium Resources</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Access hand-picked academic books and expertly crafted notes to sharpen your concepts.</p>
+                        </div>
+                        <div class="p-8 border border-slate-100 rounded-2xl bg-slate-50 hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6 text-2xl">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Premium Resources</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Access hand-picked academic books and expertly crafted notes to sharpen your concepts.</p>
+                        </div>
+                        <div class="p-8 border border-slate-100 rounded-2xl bg-slate-50 hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-6 text-2xl">
+                                <i class="fas fa-compass"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Expert Guidance</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Direct mentorship for career paths, personal growth, and educational choices.</p>
+                        </div>
+                        <div class="p-8 border border-slate-100 rounded-2xl bg-slate-50 hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-6 text-2xl">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Proven Results</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Our alumni are successfully placed in top global institutions and industries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            
+        </section>
+        
+
+        <!-- Courses Page Template -->
+        <section id="template-courses">
+            <div class="bg-slate-50 py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="mb-12">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-2">Academic Courses</h2>
+                        <p class="text-slate-500">Curated batches for Class 6 to 12 led by expert educators.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="course-list">
+                        <!-- Classes will be injected here via JS from 12 to 6 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Store Template -->
+        <section id="template-books">
+            <div class="bg-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <h2 class="text-3xl font-bold text-slate-900 mb-2">Book Store</h2>
+                            <p class="text-slate-500">Order premium textbooks and guides directly to your home.</p>
+                        </div>
+                        <div class="flex items-center bg-slate-100 p-2 rounded-lg gap-3">
+                            <i class="fas fa-cart-shopping text-blue-600 px-2"></i>
+                            <span id="cart-count" class="font-bold text-blue-600">0 Items</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="book-grid">
+                        <!-- Books injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guidance (Ask Question) Template -->
+        <section id="template-guidance">
+            <div class="py-16 bg-slate-50">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                        <div class="md:w-1/3 bg-blue-600 p-10 text-white flex flex-col justify-between">
+                            <div>
+                                <h2 class="text-2xl font-bold mb-6">Need Guidance?</h2>
+                                <p class="text-blue-100 text-sm mb-8 leading-relaxed">Our experts are here to help you navigate through academic stress, career choices, and personal growth.</p>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3 text-sm">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Verified Mentors</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Confidential Conversations</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-2/3 p-10">
+                            <form id="guidance-form" onsubmit="handleGuidanceSubmit(event)" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Full Name</label>
+                                        <input type="text" name="name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="John Doe">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Mobile Number</label>
+                                        <input type="tel" name="mobile" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="+91 00000 00000">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Email Address</label>
+                                    <input type="email" name="email" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="john@example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Guidance Category</label>
+                                    <select name="category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                        <option value="Career">Career Planning</option>
+                                        <option value="Education">Subject Specific Help</option>
+                                        <option value="Personal">Personal/Motivation</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Your Question</label>
+                                    <textarea name="question" required rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="What would you like to ask?"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-200">
+                                    Submit Question
+                                </button>
+                            </form>
+                            <div id="guidance-success" class="hidden text-center py-10">
+                                <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">Question Submitted!</h3>
+                                <p class="text-slate-500">We have received your query. Our mentor will respond to you within 24-48 hours via email.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Section Template -->
+        <section id="template-notes">
+            <div class="py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <h2 class="text-3xl font-bold text-slate-900 mb-2">Study Materials</h2>
+                            <p class="text-slate-500">Free PDF notes and resources for all classes.</p>
+                        </div>
+                        <div class="relative max-w-md w-full">
+                            <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="notes-search" onkeyup="filterNotes()" class="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm" placeholder="Search by subject or class...">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="notes-list">
+                        <!-- Notes injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section Template -->
+        <section id="template-results">
+            <div class="py-16 bg-slate-900 text-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold mb-4">Exam Results</h2>
+                        <p class="text-slate-400">Celebrate the hard work and success of our top performers.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 hover:border-blue-500 transition">
+                            <div class="text-blue-500 text-4xl font-bold mb-2">98.2%</div>
+                            <h3 class="text-lg font-semibold mb-4">Highest Score - Board 2024</h3>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-slate-700"></div>
+                                <div>
+                                    <div class="font-medium">Aditi Sharma</div>
+                                    <div class="text-xs text-slate-400">Class 12 (Science)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 hover:border-blue-500 transition">
+                            <div class="text-emerald-500 text-4xl font-bold mb-2">500+</div>
+                            <h3 class="text-lg font-semibold mb-4">Students Above 90%</h3>
+                            <p class="text-slate-400 text-sm">Consistently delivering excellence across all academic levels.</p>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 hover:border-blue-500 transition">
+                            <div class="text-amber-500 text-4xl font-bold mb-2">100%</div>
+                            <h3 class="text-lg font-semibold mb-4">Passing Rate</h3>
+                            <p class="text-slate-400 text-sm">Ensuring every student reaches their minimum potential and beyond.</p>
+                        </div>
+                    </div>
+                </div>
+                   <section id="template-alumni">
+                 <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">Meet Our Alumni</h2>
+                        <p class="text-slate-500">Inspiring the next generation through their success stories.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="alumni-grid">
+                        <!-- Alumni injected here -->
+                    </div>
+                </div>
+          
+            </div>
+            </div>
+
+        </section>
+
+        <!-- Alumni Section Template -->
+        <section id="template-alumni">
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">Meet Our Alumni</h2>
+                        <p class="text-slate-500">Inspiring the next generation through their success stories.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="alumni-grid">
+                        <!-- Alumni injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Script Section -->
+    <script>
+        // Data Structures
+        const courses = [
+            { class: '12', subject: 'Boards, Pre-Medical & JEE Chemistry', teacher: 'Mr. Vishnu Saraswat', price: '₹9,000', phone: '+91 9660718666', image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=400' },
+            { class: '12', subject: 'Boards, Pre-Medical Biology', teacher: 'Mr. Vishnu Saraswat', price: '₹9,000', phone: '+91 9660718666', image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=400' },
+            { class: '12', subject: 'Boards, Pre-Medical & JEE Physics', teacher: 'Mr. Gyanendra  P. Singh', price: '₹8,000', phone: '+91 9660718666', image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=400' },
+            { class: '12', subject: 'Boards & JEE Physics', teacher: 'Mr. ', price: '₹8,000', phone: '+91 9660718666', image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=400' },
+          
+            { class: '11', subject: 'Pre-Medical Biology', teacher: 'Mr. Ritik ', price: '₹11,500', phone: '+91 99887 76654', image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=400' },
+            { class: '10', subject: 'Integrated Board Prep', teacher: 'Mr. Vishal Chauhan', price: '₹12,000', phone: '+91 99887 76653', image: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80&w=400' },
+            { class: '9', subject: 'Foundation Science', teacher: 'Mr. Gyanendra', price: '₹8,500', phone: '+91 99887 76652', image: 'https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?auto=format&fit=crop&q=80&w=400' },
+            { class: '8', subject: 'Middle School Essentials', teacher: 'Mr. David Lee', price: '₹7,500', phone: '+91 99887 76651', image: 'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&q=80&w=400' },
+            { class: '7', subject: 'Young Achievers Program', teacher: 'Ms. Neha Gupta', price: '₹7,000', phone: '+91 99887 76650', image: 'https://images.unsplash.com/photo-1491849593786-7d90ca76e2bc?auto=format&fit=crop&q=80&w=400' },
+            { class: '6', subject: 'Basic Logic & Maths', teacher: 'Mr. Ravi Shankar', price: '₹6,500', phone: '+91 99887 76649', image: 'https://images.unsplash.com/photo-1472506662630-63a033e547ff?auto=format&fit=crop&q=80&w=400' }
+        ];
+
+        const books = [
+            { id: 1, title: 'Concept of Physics Vol 1', author: 'H.C. Verma', price: 450, desc: 'The holy grail for Physics aspirants.', image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=300' },
+            { id: 2, title: 'Mathematics for Class 10', author: 'R.D. Sharma', price: 599, desc: 'Comprehensive guide for Board exams.', image: 'https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&q=80&w=300' },
+            { id: 3, title: 'Science NCERT Exemplar', author: 'NCERT', price: 250, desc: 'Problem solver for deeper concepts.', image: 'https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?auto=format&fit=crop&q=80&w=300' },
+            { id: 4, title: 'Organic Chemistry', author: 'Morrison Boyd', price: 1200, desc: 'Advanced concepts for JEE/NEET.', image: 'https://images.unsplash.com/photo-1532634896-26909d0d4b89?auto=format&fit=crop&q=80&w=300' }
+        ];
+
+        const notes = [
+            { subject: 'Physics', class: '12', title: 'Electrostatics Part 1', size: '2.4 MB' },
+            { subject: 'Maths', class: '10', title: 'Quadratic Equations', size: '1.8 MB' },
+            { subject: 'Chemistry', class: '11', title: 'Atomic Structure', size: '3.1 MB' },
+            { subject: 'Biology', class: '12', title: 'Genetics & Evolution', size: '4.5 MB' },
+            { subject: 'History', class: '9', title: 'The French Revolution', size: '1.2 MB' },
+            { subject: 'Grammar', class: '8', title: 'Tenses Simplified', size: '0.9 MB' }
+        ];
+
+        const alumni = [
+            { name: 'Arjun Mehta', role: 'Software Engineer @ Google', desc: 'Class of 2018. Credit Albatross for his strong coding foundation.', image: 'https://i.pravatar.cc/150?u=arjun' },
+            { name: 'Sana Khan', role: 'Medical Resident @ AIIMS', desc: 'Class of 2017. Topped the state medical entrance exams.', image: 'https://i.pravatar.cc/150?u=sana' },
+            { name: 'Rohan Deshmukh', role: 'IAS Officer', desc: 'Class of 2015. Always a diligent student with clear vision.', image: 'https://i.pravatar.cc/150?u=rohan' },
+            { name: 'Lisa Ray', role: 'Architect @ Gensler', desc: 'Class of 2019. Explored her creative side with our art programs.', image: 'https://i.pravatar.cc/150?u=lisa' }
+        ];
+        
+
+        let cart = [];
+
+        // Navigation Control
+        function navigateTo(page) {
+            const main = document.getElementById('main-content');
+            window.scrollTo(0, 0)
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Update Active Link UI
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-link'));
+            const activeBtn = document.getElementById(`btn-${page}`);
+            if(activeBtn) activeBtn.classList.add('active-link');
+
+            // Render Page
+            switch(page) {
+                case 'home':
+                    main.innerHTML = document.getElementById('template-home').innerHTML;
+                    break;
+                case 'courses':
+                    main.innerHTML = document.getElementById('template-courses').innerHTML;
+                    renderCourses();
+                    break;
+                case 'books':
+                    main.innerHTML = document.getElementById('template-books').innerHTML;
+                    renderBooks();
+                    updateCartUI();
+                    break;
+                case 'guidance':
+                    main.innerHTML = document.getElementById('template-guidance').innerHTML;
+                    break;
+                case 'notes':
+                    main.innerHTML = document.getElementById('template-notes').innerHTML;
+                    renderNotes();
+                    break;
+                case 'alumni':
+                    main.innerHTML = document.getElementById('template-alumni').innerHTML;
+                    renderAlumni();
+                    break;
+                case 'results':
+                    main.innerHTML = document.getElementById('template-results').innerHTML;
+                    break;
+                default:
+                    main.innerHTML = document.getElementById('template-home').innerHTML;
+            }
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Render Functions
+        function renderCourses() {
+            const container = document.getElementById('course-list');
+            container.innerHTML = courses.map(c => `
+                <div class="course-card relative group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition fade-in">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="${c.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${c.subject}">
+                        <div class="teacher-overlay absolute inset-0 bg-blue-900/80 opacity-0 transition-opacity flex flex-col justify-center items-center text-white p-6 text-center">
+                            <img src="https://i.pravatar.cc/150?u=${c.teacher}" class="w-16 h-16 rounded-full border-2 border-white mb-3" alt="">
+                            <h4 class="font-bold">${c.teacher}</h4>
+                            <p class="text-xs mb-4">Senior Faculty</p>
+                            <a href="tel:${c.phone}" class="bg-white text-blue-900 px-4 py-2 rounded-full text-xs font-bold"><i class="fas fa-phone mr-2"></i>Contact</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-bold uppercase">Class ${c.class}</span>
+                            <span class="text-blue-900 font-bold">${c.price}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">${c.subject}</h3>
+                        <p class="text-slate-500 text-sm mb-6">Master core concepts with ${c.teacher}. Comprehensive study plans included.</p>
+                        <button class="w-full py-3 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-blue-600 transition">Enroll Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById('book-grid');
+            grid.innerHTML = books.map(b => `
+                <div class="bg-white border border-slate-100 p-4 rounded-2xl hover:shadow-lg transition flex flex-col fade-in">
+                    <img src="${b.image}" class="h-48 w-full object-cover rounded-xl mb-4" alt="${b.title}">
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">${b.title}</h3>
+                    <p class="text-xs text-slate-400 mb-2">By ${b.author}</p>
+                    <p class="text-xs text-slate-500 mb-4 flex-grow">${b.desc}</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <span class="font-bold text-blue-600">₹${b.price}</span>
+                        <button onclick="addToCart(${b.id})" class="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderNotes() {
+            const list = document.getElementById('notes-list');
+            list.innerHTML = notes.map(n => `
+                <div class="note-item bg-white p-6 rounded-2xl border border-slate-100 flex items-center justify-between shadow-sm hover:shadow-md transition fade-in" data-subject="${n.subject}" data-class="${n.class}">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-indigo-50 text-indigo-500 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">${n.title}</h4>
+                            <p class="text-xs text-slate-400 uppercase font-bold">${n.subject} • Class ${n.class} • ${n.size}</p>
+                        </div>
+                    </div>
+                    <button class="text-slate-400 hover:text-blue-600 transition text-xl p-2">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderAlumni() {
+            const grid = document.getElementById('alumni-grid');
+            grid.innerHTML = alumni.map(a => `
+                <div class="text-center p-6 bg-slate-50 rounded-3xl border border-slate-100 fade-in">
+                    <img src="${a.image}" class="w-24 h-24 rounded-full mx-auto mb-6 border-4 border-white shadow-md" alt="${a.name}">
+                    <h3 class="font-bold text-slate-900 mb-1">${a.name}</h3>
+                    <p class="text-blue-600 text-xs font-bold mb-4 uppercase">${a.role}</p>
+                    <p class="text-slate-500 text-xs leading-relaxed italic">"${a.desc}"</p>
+                </div>
+            `).join('');
+        }
+
+        // Logic Functions
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            cart.push(book);
+            updateCartUI();
+            
+            // Simple notification simulation
+            const btn = event.currentTarget;
+            const originalIcon = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.classList.replace('bg-blue-50', 'bg-green-500');
+            btn.classList.replace('text-blue-600', 'text-white');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalIcon;
+                btn.classList.replace('bg-green-500', 'bg-blue-50');
+                btn.classList.replace('text-white', 'text-blue-600');
+            }, 1000);
+        }
+
+        function updateCartUI() {
+            const count = document.getElementById('cart-count');
+            if(count) count.innerText = `${cart.length} Items`;
+        }
+
+        function filterNotes() {
+            const query = document.getElementById('notes-search').value.toLowerCase();
+            const items = document.querySelectorAll('.note-item');
+            items.forEach(item => {
+                const sub = item.dataset.subject.toLowerCase();
+                const cls = item.dataset.class.toLowerCase();
+                if(sub.includes(query) || cls.includes(query)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function handleGuidanceSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            
+            console.log("Sending query to work.prateek85@gmail.com:", data);
+            
+            // Hide form, show success
+            form.classList.add('hidden');
+            document.getElementById('guidance-success').classList.remove('hidden');
+
+            // Simulate Email Trigger (In real production, this would be a fetch call)
+            // For demo purposes, we note the destination.
+            const mailtoLink = `mailto:work.prateek85@gmail.com?subject=Guidance Query from ${data.name}&body=Category: ${data.category}%0D%0AQuestion: ${data.question}%0D%0AMobile: ${data.mobile}`;
+            window.location.href = mailtoLink; // Disabled to prevent popup during demo
+        }
+
+        // Initial Load
+        window.onload = () => {
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>
